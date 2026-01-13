@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Petit Four - The Next Gen Pâtisserie</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Konfigurasi Font dan Warna Kustom (Vibrant & Genz Style) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;500;700;900&display=swap');
+        
+        /* Tema Warna Kustom - Lebih Vibrant */
+        :root {
+            --color-pink-primary: #FF8FB1; /* Vibrant Pink */
+            --color-black-accent: #1A1A1A; /* Deep Black */
+            --color-cream: #F8F8F8;        /* Light Cream Background */
+            --color-pink-light: #FFDFEE;   /* Very Light Pink */
+        }
+        
+        .font-serif { font-family: 'Playfair Display', serif; } /* Untuk judul yang elegan */
+        .font-sans { font-family: 'Inter', sans-serif; } /* Untuk teks tubuh yang modern dan bersih */
+
+        .bg-primary-pink { background-color: var(--color-pink-primary); }
+        .text-primary-pink { color: var(--color-pink-primary); }
+        .bg-black-accent { background-color: var(--color-black-accent); }
+        .text-black-accent { color: var(--color-black-accent); }
+        .bg-cream { background-color: var(--color-cream); }
+        
+        /* Utility Tambahan untuk Gen Z Vibe */
+        .shadow-glow { box-shadow: 0 10px 30px rgba(255, 143, 177, 0.4); }
+        .hover-pop:hover {
+            transform: scale(1.02);
+            transition: all 0.3s ease-out;
+        }
+
+        /* Responsive Hero Image Placeholder */
+        #hero-img {
+            /* Mengganti gambar placeholder dengan gambar Macarons dari user */
+            background-image: url('https://t4.ftcdn.net/jpg/18/39/95/15/360_F_1839951503_zs8MXZBsaFdQ3fnWz8FLcUSP4KIa3nKl.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px; /* Default height */
+        }
+        @media (min-width: 768px) {
+            #hero-img {
+                height: 600px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream font-sans text-black-accent antialiased">
+
+    <!-- Header Navigasi -->
+    <header class="bg-cream shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="font-serif text-3xl font-extrabold text-black-accent tracking-tighter">
+                Le Petit Four
+            </h1>
+            <!-- Navigasi Minimalis Genz Style -->
+            <nav class="hidden md:flex space-x-6 text-base font-medium">
+                <a href="#featured" class="hover:text-primary-pink transition duration-300">Menu Populer</a>
+                <a href="#whyus" class="hover:text-primary-pink transition duration-300">Kenapa Kami</a>
+                <a href="#order" class="px-4 py-2 bg-primary-pink text-white rounded-full hover:bg-black-accent transition duration-300 transform hover-pop">Pesan Sekarang</a>
+            </nav>
+            <button class="md:hidden p-2 rounded-full bg-primary-pink text-white">
+                <!-- Ikon Menu Hamburger Sederhana -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Bagian HERO Utama (Vibrant & Bold) -->
+    <section id="hero" class="pt-16 pb-20 md:pt-24 md:pb-32 container mx-auto px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-serif text-6xl md:text-8xl lg:text-9xl font-black leading-none text-black-accent mb-4">
+                FRENCH TASTE,<br class="hidden sm:block"> GEN Z VIBE.
+            </h2>
+            <p class="text-xl md:text-2xl font-medium text-black-accent/80 mb-8 max-w-2xl mx-auto">
+                Pâtisserie Prancis yang dimodifikasi. Rasanya Bikin Nagih, Fotonya Bikin Viral.
+            </p>
+            
+            <a href="#order" class="inline-block px-10 py-4 bg-primary-pink text-white font-extrabold rounded-full text-lg shadow-glow hover:bg-black-accent transition duration-300 transform hover-pop">
+                Dapatkan Kuemu Sekarang 🔥
+            </a>
+        </div>
+    </section>
+
+    <!-- Visual Showcase (Ilustrasi Gen Z) -->
+    <div id="hero-img" class="w-full relative shadow-xl overflow-hidden mb-20 md:mb-24 rounded-2xl mx-auto container px-6">
+        <!-- Overlay untuk Estetika -->
+        <div class="absolute inset-0 bg-primary-pink opacity-20"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+             <span class="font-serif text-5xl md:text-6xl text-white opacity-80 rotate-[-5deg]">#MoodBooster</span>
+        </div>
+    </div>
+
+    <!-- Bagian Featured Products (Menu Populer) -->
+    <section id="featured" class="py-16 md:py-24 bg-primary-pink/10">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-xs uppercase tracking-widest text-primary-pink font-bold mb-2">HOT MENU</h3>
+                <h3 class="font-serif text-4xl md:text-5xl font-extrabold text-black-accent">
+                    Flavour Drop Alert: Menu Paling Dicari Sejagat Maya
+                </h3>
+            </div>
+
+            <!-- Mengubah layout grid menjadi 2 kolom di layar kecil/sedang dan 3 kolom di layar besar (3x2 untuk 6 item) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Classic Blueberry Cheesecake -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-4 border-primary-pink/30 hover-pop">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREtm0SHH1utl8JMrtU8x9dBUvZ-eWMWkMgEg&s" 
+                         alt="[Gambar Classic Blueberry Cheesecake]" 
+                         class="w-full h-48 object-cover rounded-xl mb-4"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x300/1A1A1A/FF8FB1?text=Cheesecake+Premium';">
+                    <h4 class="font-bold text-2xl text-black-accent mb-1">Classic Blueberry Cheesecake</h4>
+                    <p class="text-sm text-black-accent/70 mb-3">
+                        Cheesecake super creamy dengan lapisan blueberry import yang manis asam. Teksturnya lumer banget! Sempurna buat yang pengen rasa fresh.
+                    </p>
+                    <span class="font-black text-2xl text-primary-pink">Rp 72K</span>
+                </div>
+
+                <!-- Card 2: Luxury Éclair Set -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-4 border-primary-pink/30 hover-pop">
+                    <img src="https://img.okezone.com/content/2017/03/30/298/1654623/mengintip-varian-eclair-dari-yang-mewah-hingga-yang-menggemaskan-APYQcRYxxM.jpg" 
+                         alt="Ilustrasi Set Éclair Mewah" 
+                         class="w-full h-48 object-cover rounded-xl mb-4"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x300/A8C3A8/1A1A1A?text=Luxury+Eclair';">
+                    <h4 class="font-bold text-2xl text-black-accent mb-1">Luxury Éclair Set</h4>
+                    <p class="text-sm text-black-accent/70 mb-3">
+                        Éclair nggak pernah sekeren ini! Isian klasik, topping yang aesthetic banget. Fluffy-nya parah, cocok buat date bareng bestie!
+                    </p>
+                    <span class="font-black text-2xl text-primary-pink">Rp 75K</span>
+                </div>
+
+                <!-- Card 3: Chocolate Orange Tartlets -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-4 border-primary-pink/30 hover-pop">
+                    <img src="https://www.abakingjourney.com/wp-content/uploads/2021/08/Chocolate-Orange-Tartlets-Feature.jpg" 
+                         alt="Ilustrasi Tartlet Cokelat Jeruk" 
+                         class="w-full h-48 object-cover rounded-xl mb-4"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x300/FF5C8D/1A1A1A?text=Tartlet+Drop';">
+                    <h4 class="font-bold text-2xl text-black-accent mb-1">Chocolate Orange Tartlets</h4>
+                    <p class="text-sm text-black-accent/70 mb-3">
+                        Tart renyah, perpaduan cokelat pekat dan jeruk yang seger banget. Look-nya mewah, rasanya nggak ada obat. Wajib banget masuk feed!
+                    </p>
+                    <span class="font-black text-2xl text-primary-pink">Rp 52K</span>
+                </div>
+
+                <!-- Card 4: Fluffy Butter Croissant -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-4 border-primary-pink/30 hover-pop">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiDtkdyRh2yjlRKvzCN-zboBk2zQt-AqGKzg&s" 
+                         alt="[Gambar Fluffy Butter Croissant]" 
+                         class="w-full h-48 object-cover rounded-xl mb-4"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFD700/1A1A1A?text=Best+Croissant+Ever';">
+                    <h4 class="font-bold text-2xl text-black-accent mb-1">Fluffy Butter Croissant</h4>
+                    <p class="text-sm text-black-accent/70 mb-3">
+                        Croissant otentik Prancis! Tekstur 128 lapis yang renyah di luar, super fluffy di dalam. Aromanya bikin nagih, cocok buat sarapan aesthetic.
+                    </p>
+                    <span class="font-black text-2xl text-primary-pink">Rp 35K</span>
+                </div>
+                
+                <!-- Card 5: Soft Baked Giant Cookie -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-4 border-primary-pink/30 hover-pop">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGAlvNFw1tAWlucyIEC5TDb6k1gPLKkeuqnw&s" 
+                         alt="[Gambar Soft Baked Giant Cookie]" 
+                         class="w-full h-48 object-cover rounded-xl mb-4"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x300/F08080/1A1A1A?text=Cookie+Jumbo';">
+                    <h4 class="font-bold text-2xl text-black-accent mb-1">Soft Baked Giant Cookie</h4>
+                    <p class="text-sm text-black-accent/70 mb-3">
+                        Cookie bertekstur lembut di dalam dan renyah di luar. Cokelat leleh premium dan taburan garam laut. Ukurannya jumbo, cocok buat sharing atau dinikmati sendiri!
+                    </p>
+                    <span class="font-black text-2xl text-primary-pink">Rp 30K</span>
+                </div>
+
+                <!-- Card 6: Fudgy Chocolate Brownies (BARU DITAMBAHKAN) -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border-4 border-primary-pink/30 hover-pop">
+                    <img src="https://www.astronauts.id/blog/wp-content/uploads/2023/01/Resep-Brownies-Panggang-dan-Tips-Membuatnya-1024x683.jpg" 
+                         alt="[Gambar Fudgy Chocolate Brownies]" 
+                         class="w-full h-48 object-cover rounded-xl mb-4"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x300/4B0082/FFFFFF?text=Fudgy+Brownies';">
+                    <h4 class="font-bold text-2xl text-black-accent mb-1">Fudgy Chocolate Brownies</h4>
+                    <p class="text-sm text-black-accent/70 mb-3">
+                        Brownies panggang dengan tekstur fudgy yang super padat dan kaya rasa cokelat. Bagian atasnya crinkly dan rasanya intens. Wajib coba untuk pecinta cokelat!
+                    </p>
+                    <span class="font-black text-2xl text-primary-pink">Rp 45K</span>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block px-8 py-3 bg-black-accent text-white font-semibold rounded-full hover:bg-primary-pink transition duration-300 transform hover-pop">
+                    Lihat Semua Menu &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Why Us (Kenapa Kami) -->
+    <section id="whyus" class="py-16 md:py-24 container mx-auto px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="lg:flex lg:items-center lg:space-x-12">
+                <div class="lg:w-1/2 mb-10 lg:mb-0">
+                    <h3 class="text-xs uppercase tracking-widest text-black-accent font-bold mb-2">TIDAK KALENG-KALENG</h3>
+                    <h3 class="font-serif text-5xl md:text-6xl font-black leading-tight text-primary-pink mb-6">
+                        Bahan Nggak Main-Main. Hasilnya Bintang Lima.
+                    </h3>
+                    <p class="text-lg text-black-accent/90 mb-6">
+                        Kita tahu banget Gen Z maunya apa: rasa yang otentik, tekstur yang bikin ketagihan, dan pastinya, tampilannya harus sempurna di kamera. Cuma pakai mentega Prancis asli, cokelat termahal, dan 100% good vibes dari kami!
+                    </p>
+                    <a href="#featured" class="text-black-accent font-bold border-b-2 border-primary-pink pb-1 hover:text-primary-pink transition duration-300">
+                        Cek Buktinya di Menu Kami &rarr;
+                    </a>
+                </div>
+                <div class="lg:w-1/2 grid grid-cols-2 gap-6">
+                    <div class="bg-primary-pink/20 p-6 rounded-xl shadow-md">
+                        <span class="text-4xl block mb-2">✨</span>
+                        <p class="font-extrabold text-black-accent">Fresh Setiap Hari</p>
+                        <p class="text-sm text-black-accent/70">Dibuat pagi hari, siap kamu santap siang hari.</p>
+                    </div>
+                    <div class="bg-primary-pink/20 p-6 rounded-xl shadow-md">
+                        <span class="text-4xl block mb-2">🇫🇷</span>
+                        <p class="font-extrabold text-black-accent">Resep Autentik</p>
+                        <p class="text-sm text-black-accent/70">Sentuhan Prancis yang orisinal, bukan cuma gimmick.</p>
+                    </div>
+                    <div class="bg-primary-pink/20 p-6 rounded-xl shadow-md">
+                        <span class="text-4xl block mb-2">📸</span>
+                        <p class="font-extrabold text-black-accent">Sangat Fotogenik</p>
+                        <p class="text-sm text-black-accent/70">Setiap kue adalah aset konten media sosialmu.</p>
+                    </div>
+                    <div class="bg-primary-pink/20 p-6 rounded-xl shadow-md">
+                        <span class="text-4xl block mb-2">🚀</span>
+                        <p class="font-extrabold text-black-accent">Pengiriman Cepat</p>
+                        <p class="text-sm text-black-accent/70">Kue sampai ke tanganmu tanpa drama.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Final CTA (Order Section) -->
+    <section id="order" class="py-20 md:py-28 bg-black-accent text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="font-serif text-5xl md:text-7xl font-black leading-snug text-primary-pink mb-6">
+                Jangan Cuma Lihatin Aja!
+            </h3>
+            <p class="text-xl mb-10 max-w-3xl mx-auto opacity-90">
+                Udah saatnya self-reward. Kue viral ini cuma sejauh tap dari kamu. Jangan sampai kehabisan stock hari ini, nanti nyesel lho!
+            </p>
+            <a href="#" class="inline-block px-12 py-5 bg-primary-pink text-black-accent font-extrabold text-xl rounded-full shadow-glow hover:bg-white transition duration-300 transform hover-pop">
+                Pesan Via WhatsApp Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer dan Sosial Media -->
+    <footer class="bg-black-accent border-t border-primary-pink/50 text-white/80 py-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p class="text-sm">
+                    &copy; 2024 Le Petit Four Pâtisserie. Rasa Prancis, Vibe Kita.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-primary-pink transition duration-300 font-medium">Instagram</a>
+                    <a href="#" class="hover:text-primary-pink transition duration-300 font-medium">TikTok</a>
+                    <a href="#" class="hover:text-primary-pink transition duration-300 font-medium">Hubungi Kami</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
